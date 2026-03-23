@@ -1,0 +1,30 @@
+<div class="container mt-3">
+  <h3>Add New Task</h3>
+  <form (ngSubmit)="addTask()" #taskForm="ngForm">
+    <div class="mb-3">
+      <label class="form-label">Title</label>
+      <input type="text" class="form-control" [(ngModel)]="task.title" name="title" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <textarea class="form-control" [(ngModel)]="task.description" name="description"></textarea>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Due Date</label>
+      <input type="date" class="form-control" [(ngModel)]="task.dueDate" name="dueDate" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Status</label>
+      <select class="form-select" [(ngModel)]="task.status" name="status">
+        <option *ngFor="let s of statuses" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Priority</label>
+      <select class="form-select" [(ngModel)]="task.priority" name="priority">
+        <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Task</button>
+  </form>
+</div>

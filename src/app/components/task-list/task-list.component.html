@@ -1,0 +1,34 @@
+<div class="container mt-4">
+  <h2 class="mb-3">Task List</h2>
+  <a routerLink="/tasks/new" class="btn btn-success mb-3">Add New Task</a>
+  <table class="table table-striped table-hover">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let task of taskService.getAllTasks()">
+        <td>{{ task.title }}</td>
+        <td>
+          <span 
+            class="badge" 
+            [ngClass]="{
+              'bg-warning text-dark': task.status==='Pending',
+              'bg-info text-dark': task.status==='In Progress',
+              'bg-success': task.status==='Completed'
+            }">{{ task.status }}</span>
+        </td>
+        <td>{{ task.priority }}</td>
+        <td>
+          <button class="btn btn-primary btn-sm me-1" [routerLink]="['/tasks', task.id, 'info']">View</button>
+          <button class="btn btn-warning btn-sm me-1" [routerLink]="['/tasks', task.id, 'edit']">Edit</button>
+          <button class="btn btn-danger btn-sm" (click)="taskService.deleteTask(task.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

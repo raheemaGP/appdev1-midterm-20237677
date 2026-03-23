@@ -1,0 +1,38 @@
+<div class="card mt-3">
+  <div class="card-header">
+    <h5>Edit Task</h5>
+  </div>
+  <div class="card-body">
+    <form (ngSubmit)="updateTask()">
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input class="form-control" [(ngModel)]="task.title" name="title" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" [(ngModel)]="task.description" name="description"></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Due Date</label>
+        <input type="date" class="form-control" [(ngModel)]="task.dueDate" name="dueDate" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" [(ngModel)]="task.status" name="status">
+          <option>Pending</option>
+          <option>In Progress</option>
+          <option>Completed</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Priority</label>
+        <select class="form-select" [(ngModel)]="task.priority" name="priority">
+          <option>Low</option>
+          <option>Medium</option>
+          <option>High</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" type="submit">Update Task</button>
+    </form>
+  </div>
+</div>
